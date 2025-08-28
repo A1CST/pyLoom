@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node Graph Editor - ComfyUI Style</title>
+    
+    <!-- Litegraph.js CDN links -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litegraph.js@0.7.14/build/litegraph.css">
+    <script src="https://cdn.jsdelivr.net/npm/litegraph.js@0.7.14/build/litegraph.js"></script>
+    
+        <!-- External CSS files -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/nodes.css">
+    <link rel="stylesheet" href="styles/console.css">
+    <link rel="stylesheet" href="styles/messages.css">
+</head>
+<body>
+    <!-- Top navigation bar -->
+    <nav class="top-nav">
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <button class="nav-button">File</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-button">Options</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-button">API Documentation</button>
+            </li>
+        </ul>
+    </nav>
+    
+    <!-- Secondary navbar with tabs -->
+    <div class="secondary-nav">
+                 <div class="tab-container">
+             <div class="tab active" data-tab="main-editor">
+                 <span>Untitled-1</span>
+                 <button class="tab-close">×</button>
+             </div>
+             <div class="tab" data-tab="node-creator">
+                 <span>Node Creator</span>
+                 <button class="tab-close">×</button>
+             </div>
+             <div class="tab">
+                 <span>Untitled-2</span>
+                 <button class="tab-close">×</button>
+             </div>
+             <div class="tab">
+                 <span>Script-1</span>
+                 <button class="tab-close">×</button>
+             </div>
+         </div>
+        <button class="new-tab-button">+</button>
+    </div>
+
+    <!-- TPS Slider -->
+    <div class="tps-slider-container">
+        <label for="tps-slider">TPS: <span id="tps-value">20</span></label>
+        <input type="range" id="tps-slider" min="1" max="60" value="20">
+    </div>
+    
+         <!-- Main layout container -->
+     <div class="main-container">
+         <!-- Main Editor Tab Content -->
+         <div class="tab-content active" id="main-editor-content">
+             <!-- Left panel with top and bottom sections -->
+             <div class="left-panel">
+                 <div class="left-panel-top">
+                     <div class="panel-header">Node Library</div>
+                     <ul class="node-list">
+                         <div class="node-category">Basic Nodes</div>
+                         <li class="node-item" data-node-type="basic/const">Constant</li>
+                         <li class="node-item" data-node-type="basic/watch">Watch</li>
+                         <li class="node-item" data-node-type="basic/string">String</li>
+                         <li class="node-item" data-node-type="basic/boolean">Boolean</li>
+                         
+                         <div class="node-category">Math Nodes</div>
+                         <li class="node-item" data-node-type="math/sum">Sum</li>
+                         <li class="node-item" data-node-type="math/sub">Subtract</li>
+                         <li class="node-item" data-node-type="math/mul">Multiply</li>
+                         <li class="node-item" data-node-type="math/div">Divide</li>
+                         
+                         <div class="node-category">Logic Nodes</div>
+                         <li class="node-item" data-node-type="logic/and">AND</li>
+                         <li class="node-item" data-node-type="logic/or">OR</li>
+                         <li class="node-item" data-node-type="logic/not">NOT</li>
+                         <li class="node-item" data-node-type="logic/if">If</li>
+                         
+                         <div class="node-category custom-nodes-category">Custom Nodes</div>
+                         <div id="custom-nodes-list">
+                             <!-- Custom nodes will be dynamically added here -->
+                         </div>
+                     </ul>
+                 </div>
+                 <div class="left-panel-bottom">
+                     <div class="panel-header">Recent Nodes</div>
+                     <ul class="node-list" id="recent-nodes">
+                         <li class="node-item">No recent nodes</li>
+                     </ul>
+                 </div>
+             </div>
+             
+             <!-- Center canvas area -->
+             <div class="canvas-container">
+                 <div class="canvas-area">
+                     <canvas id="graph-canvas"></canvas>
+                     <!-- Custom Context Menu -->
+                     <div id="node-context-menu" class="node-context-menu">
+                         <ul id="node-context-menu-list"></ul>
+                     </div>
+                 </div>
+                 <div class="console-output">
+                     <div class="console-header">Console Output</div>
+                     <div id="console-content">
+                         <div class="console-text">Python 3.9.0 (default, Oct 6 2020, 00:00:00)</div>
+                         <div class="console-text">[GCC 9.3.0] on linux</div>
+                         <div class="console-text">Type "help", "copyright", "credits" or "license" for more information.</div>
+                         <div class="console-text">>>> Node Graph Editor initialized</div>
+                         <div class="console-success">Ready to create and execute node graphs</div>
+                         <div class="console-text">>>> </div>
+                     </div>
+                 </div>
+             </div>
+             
+             <!-- Right panel -->
+             <div class="right-panel">
+                 <div class="panel-header">Generated Python Script</div>
+                 <div class="code-editor" id="code-editor">
+ <span class="code-comment"># Generated Python Script</span>
+ <span class="code-comment"># This script is automatically generated from the node graph</span>
+ 
+ <span class="code-keyword">def</span> <span class="code-function">main</span>():
+     <span class="code-comment"># Initialize variables</span>
+     <span class="code-keyword">a</span> = <span class="code-number">5</span>
+     <span class="code-keyword">b</span> = <span class="code-number">3</span>
+     
+     <span class="code-comment"># Perform calculation</span>
+     <span class="code-keyword">result</span> = <span class="code-keyword">a</span> + <span class="code-keyword">b</span>
+     
+     <span class="code-comment"># Display result</span>
+     <span class="code-keyword">print</span>(<span class="code-string">f"Result: {result}"</span>)
+     
+     <span class="code-keyword">return</span> <span class="code-keyword">result</span>
+ 
+ <span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+     <span class="code-function">main</span>()</div>
+             </div>
+         </div>
+         
+         <!-- Node Creator Tab Content -->
+         <div class="tab-content" id="node-creator-content">
+             <div class="node-creator-layout">
+                 <!-- Form Column -->
+                 <div class="form-column">
+                     <div class="form-group">
+                         <label class="form-label" for="new-node-title">Node Title</label>
+                         <input type="text" id="new-node-title" class="form-input" placeholder="Enter node title...">
+                     </div>
+                     
+                     <div class="form-group">
+                         <label class="form-label">Inputs</label>
+                         <div id="inputs-container"></div>
+                         <button class="form-button secondary" id="add-input-btn">Add Input</button>
+                     </div>
+                     
+                     <div class="form-group">
+                         <label class="form-label">Outputs</label>
+                         <div id="outputs-container"></div>
+                         <button class="form-button secondary" id="add-output-btn">Add Output</button>
+                     </div>
+                     
+                     <button class="generate-btn" id="generate-node-btn">Generate Node</button>
+                 </div>
+                 
+                 <!-- Canvas Column -->
+                 <div class="canvas-column">
+                     <canvas id="sub-graph-canvas"></canvas>
+                 </div>
+             </div>
+         </div>
+     </div>
+
+                  <script>
+                   // Global variables for state management
+          let customNodes = [];
+          let nodeCounter = 0;
+          let backendConnected = false;
+          let backendUrl = 'http://127.0.0.1:5000';
+
+          // Frontend Node Library (mirroring backend for now)
+          const FRONTEND_NODE_LIBRARY = {
+              "basic/const": "Constant",
+              "basic/watch": "Watch",
+              "math/sum": "Sum",
+              "math/sub": "Subtract",
+              "math/mul": "Multiply",
+              "math/div": "Divide",
+              "logic/and": "AND",
+              "logic/or": "OR",
+              "logic/not": "NOT",
+              "logic/if": "If",
+          };
+          
+          // Custom message box system - moved outside DOMContentLoaded
+          function showMessage(title, message, type = 'success') {
+              // Create overlay
+              const overlay = document.createElement('div');
+              overlay.className = 'message-overlay';
+              
+              // Create message box
+              const messageBox = document.createElement('div');
+              messageBox.className = `message-box ${type}`;
+              
+              // Create close function
+              const closeMessage = () => {
+                  if (overlay.parentElement) {
+                      overlay.remove();
+                  }
+                  if (messageBox.parentElement) {
+                      messageBox.remove();
+                  }
+              };
+              
+              // Create the button with proper event listener
+              const closeButton = document.createElement('button');
+              closeButton.textContent = 'OK';
+              closeButton.addEventListener('click', closeMessage);
+              
+              messageBox.innerHTML = `
+                  <h3>${title}</h3>
+                  <p>${message}</p>
+              `;
+              
+              // Add the button to the message box
+              messageBox.appendChild(closeButton);
+              
+              // Add to page
+              document.body.appendChild(overlay);
+              document.body.appendChild(messageBox);
+              
+              // Auto-remove after 3 seconds for success messages
+              if (type === 'success') {
+                  setTimeout(closeMessage, 3000);
+              }
+          }
+          
+          // Initialize the graphs when the page loads
+          document.addEventListener('DOMContentLoaded', function() {
+             
+             // Initialize two separate LiteGraph instances
+             const mainGraph = new LGraph();
+             const mainCanvas = new LGraphCanvas('#graph-canvas', mainGraph);
+             mainCanvas.offset = [0, 0]; // Initialize offset to prevent errors
+             
+             const subGraph = new LGraph();
+             const subCanvas = new LGraphCanvas('#sub-graph-canvas', subGraph);
+             
+             // Configure canvas settings for better UX
+             mainCanvas.background_color = '#2d2d2d';
+             mainCanvas.gridcolor = '#444';
+             mainCanvas.show_info = false;
+             mainCanvas.show_fps = false;
+             mainCanvas.antialias = true;
+             mainCanvas.zoom = 0.7; // Initial zoom level to scale down the grid
+             
+             // Fix node dragging by properly configuring canvas interaction
+             mainCanvas.allow_dragcanvas = true; // Allow canvas dragging with middle mouse or when no node is selected
+             mainCanvas.allow_dragnodes = true; // Allow node dragging
+             mainCanvas.allow_interaction = true; // Allow all interactions
+             mainCanvas.drag_mode = false; // Don't start in drag mode
+             
+             // Ensure proper mouse button handling - left click for nodes, middle for canvas
+             mainCanvas.mouse_buttons = {
+                 left: 1,      // Left mouse button for node interaction
+                 middle: 2,    // Middle mouse button for canvas panning
+                 right: 3      // Right mouse button for context menu
+             };
+             
+             // Enable proper node selection and dragging
+             mainCanvas.node_dragging = true;
+             mainCanvas.allow_reconnect_links = true;
+             mainCanvas.render_connections_border = true;
+             
+             // Override canvas dragging behavior to prioritize node dragging
+             mainCanvas.processMouseDown = function(e) {
+                 const original_processMouseDown = LGraphCanvas.prototype.processMouseDown;
+                 
+                 // Check if we're clicking on a node first
+                 if (this.graph) {
+                     const node = this.graph.getNodeOnPos(this.graph_mouse[0], this.graph_mouse[1], this.visible_nodes);
+                     if (node && e.which === 1) { // Left click on node
+                         this.node_dragged = node;
+                         return original_processMouseDown.call(this, e);
+                     }
+                 }
+                 
+                 // Only allow canvas dragging with middle mouse button or when not clicking on nodes
+                 if (e.which === 2 || !this.graph.getNodeOnPos(this.graph_mouse[0], this.graph_mouse[1], this.visible_nodes)) {
+                     return original_processMouseDown.call(this, e);
+                 }
+                 
+                 return original_processMouseDown.call(this, e);
+             };
+             
+             subCanvas.background_color = '#2d2d2d';
+             subCanvas.gridcolor = '#444';
+             subCanvas.show_info = true;
+             subCanvas.show_fps = true;
+             subCanvas.antialias = true;
+
+             // Context Menu Logic
+             const canvasArea = document.querySelector('.canvas-area');
+             const nodeContextMenu = document.getElementById('node-context-menu');
+             const nodeContextMenuList = document.getElementById('node-context-menu-list');
+
+             let mouseX = 0;
+             let mouseY = 0;
+
+             // Prevent default right-click menu on canvas area, but only if not on a node
+             canvasArea.addEventListener('contextmenu', function(e) {
+                 // Only prevent default and show context menu if we're not clicking on a node
+                 const canvasRect = mainCanvas.canvas.getBoundingClientRect();
+                 const x = e.clientX - canvasRect.left;
+                 const y = e.clientY - canvasRect.top;
+                 
+                 // Check if we clicked on a node - if so, let the node handle the event
+                 const node = mainCanvas.graph.getNodeOnPos(x / mainCanvas.scale - mainCanvas.offset[0], y / mainCanvas.scale - mainCanvas.offset[1]);
+                 
+                 if (!node) {
+                     e.preventDefault();
+                     mouseX = e.clientX;
+                     mouseY = e.clientY;
+                     showNodeContextMenu(e.clientX, e.clientY);
+                 }
+             });
+
+             // Hide context menu when clicking anywhere else
+             document.addEventListener('click', function(e) {
+                 if (!nodeContextMenu.contains(e.target)) {
+                     nodeContextMenu.style.display = 'none';
+                 }
+             });
+
+             function showNodeContextMenu(x, y) {
+                 nodeContextMenuList.innerHTML = ''; // Clear previous items
+
+                 for (const type in FRONTEND_NODE_LIBRARY) {
+                     const listItem = document.createElement('li');
+                     listItem.textContent = FRONTEND_NODE_LIBRARY[type];
+                     listItem.dataset.nodeType = type;
+                     listItem.addEventListener('click', function() {
+                         addNodeToCanvas(this.dataset.nodeType, mouseX, mouseY);
+                         nodeContextMenu.style.display = 'none';
+                     });
+                     nodeContextMenuList.appendChild(listItem);
+                 }
+
+                 nodeContextMenu.style.left = `${x}px`;
+                 nodeContextMenu.style.top = `${y}px`;
+                 nodeContextMenu.style.display = 'block';
+             }
+
+             function addNodeToCanvas(nodeType, x, y) {
+                 console.log(`Attempting to create node of type: ${nodeType}`);
+                 const newNode = LiteGraph.createNode(nodeType);
+                 console.log(`LiteGraph.createNode result:`, newNode);
+                 if (newNode) {
+                     // Convert screen coordinates to graph coordinates
+                     const rect = mainCanvas.canvas.getBoundingClientRect();
+                     const graphX = (x - rect.left - mainCanvas.offset[0]) / mainCanvas.scale;
+                     const graphY = (y - rect.top - mainCanvas.offset[1]) / mainCanvas.scale;
+
+                     newNode.pos = [graphX + Math.random() * 20 - 10, graphY + Math.random() * 20 - 10]; // Add small random offset
+                     mainGraph.add(newNode);
+                     mainCanvas.setDirty(true, true); // Force redraw and update interaction state
+                     addConsoleMessage(`>>> Added node: ${FRONTEND_NODE_LIBRARY[nodeType]}`, "success");
+                 } else {
+                     addConsoleMessage(`>>> Failed to create node: ${nodeType}. Is it registered?`, "error");
+                 }
+             }
+                           // Console output management
+              function addConsoleMessage(message, type = 'text') {
+                  const consoleContent = document.getElementById('console-content');
+                  const globalConsoleContent = document.getElementById('global-console-content');
+
+                  const messageDiv = document.createElement('div');
+                  messageDiv.className = `console-${type}`;
+                  messageDiv.textContent = message;
+                  consoleContent.appendChild(messageDiv);
+                  
+                  const globalMessageDiv = document.createElement('div');
+                  globalMessageDiv.className = `console-${type}`;
+                  globalMessageDiv.textContent = message;
+                  globalConsoleContent.appendChild(globalMessageDiv);
+                  
+                  // Auto-scroll to bottom
+                  consoleContent.scrollTop = consoleContent.scrollHeight;
+                  globalConsoleContent.scrollTop = globalConsoleContent.scrollHeight;
+              }
+             
+             // Custom Sum Node Class
+             class SumNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     
+                     // Node configuration
+                     this.title = "Sum";
+                     this.size = [100, 60]; // Reduced size
+                     this.color = "#4a90e2";
+                     
+                     // Define inputs
+                     this.addInput("A", "number");
+                     this.addInput("B", "number");
+                     
+                     // Define output
+                     this.addOutput("Result", "number");
+                     
+                     // Node properties
+                     this.properties = {
+                         precision: 2
+                     };
+                 }
+                 
+                 // Called when the node is executed
+                 onExecute() {
+                     // Get input values, defaulting to 0 if not connected
+                     const a = this.getInputData(0) || 0;
+                     const b = this.getInputData(1) || 0;
+                     
+                     // Calculate the sum
+                     const result = a + b;
+                     
+                     // Set the output value
+                     this.setOutputData(0, result);
+                     
+                     // Update the node's widget to show the result
+                     if (this.widgets && this.widgets[0]) {
+                         this.widgets[0].value = result.toFixed(this.properties.precision);
+                     }
+                 }
+                 
+                 // Called when the node is created
+                 onCreated() {
+                     // Add a widget to display the result
+                     this.addWidget("text", "Result", "0", function(value) {}, {
+                         readonly: true,
+                         width: 120
+                     });
+                 }
+             }
+             
+             // Register the custom Sum node
+             LiteGraph.registerNodeType("math/sum", SumNode);
+
+             // Basic Nodes
+             class ConstNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "Constant";
+                     this.size = [80, 40]; // Reduced size
+                     this.addOutput("Value", "number");
+                     this.properties = { value: 0 };
+                     this.addWidget("number", "Value", this.properties.value, (v) => { this.properties.value = v; });
+                 }
+                 onExecute() {
+                     this.setOutputData(0, this.properties.value);
+                 }
+             }
+             LiteGraph.registerNodeType("basic/const", ConstNode);
+
+             class WatchNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "Watch";
+                     this.size = [80, 40]; // Reduced size
+                     this.addInput("Value", "*");
+                     this.properties = { value: 0 };
+                     this.addWidget("text", "Value", this.properties.value, (v) => { this.properties.value = v; }, { readonly: true });
+                 }
+                 onExecute() {
+                     const input = this.getInputData(0);
+                     if (input !== undefined) {
+                         this.properties.value = input;
+                     }
+                     this.setDirtyCanvas(true, true);
+                 }
+             }
+             LiteGraph.registerNodeType("basic/watch", WatchNode);
+
+             class StringNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "String";
+                     this.size = [80, 40]; // Reduced size
+                     this.addOutput("String", "string");
+                     this.properties = { value: "" };
+                     this.addWidget("text", "Value", this.properties.value, (v) => { this.properties.value = v; });
+                 }
+                 onExecute() {
+                     this.setOutputData(0, this.properties.value);
+                 }
+             }
+             LiteGraph.registerNodeType("basic/string", StringNode);
+
+             class BooleanNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "Boolean";
+                     this.size = [80, 40]; // Reduced size
+                     this.addOutput("Boolean", "boolean");
+                     this.properties = { value: false };
+                     this.addWidget("toggle", "Value", this.properties.value, (v) => { this.properties.value = v; });
+                 }
+                 onExecute() {
+                     this.setOutputData(0, this.properties.value);
+                 }
+             }
+             LiteGraph.registerNodeType("basic/boolean", BooleanNode);
+
+             // Math Nodes
+             class SubNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "Subtract";
+                     this.size = [100, 60]; // Reduced size
+                     this.addInput("A", "number");
+                     this.addInput("B", "number");
+                     this.addOutput("Result", "number");
+                 }
+                 onExecute() {
+                     const a = this.getInputData(0) || 0;
+                     const b = this.getInputData(1) || 0;
+                     this.setOutputData(0, a - b);
+                 }
+             }
+             LiteGraph.registerNodeType("math/sub", SubNode);
+
+             class MulNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "Multiply";
+                     this.size = [100, 60]; // Reduced size
+                     this.addInput("A", "number");
+                     this.addInput("B", "number");
+                     this.addOutput("Result", "number");
+                 }
+                 onExecute() {
+                     const a = this.getInputData(0) || 0;
+                     const b = this.getInputData(1) || 0;
+                     this.setOutputData(0, a * b);
+                 }
+             }
+             LiteGraph.registerNodeType("math/mul", MulNode);
+
+             class DivNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "Divide";
+                     this.size = [100, 60]; // Reduced size
+                     this.addInput("A", "number");
+                     this.addInput("B", "number");
+                     this.addOutput("Result", "number");
+                 }
+                 onExecute() {
+                     const a = this.getInputData(0) || 0;
+                     const b = this.getInputData(1) || 0;
+                     this.setOutputData(0, b !== 0 ? a / b : 0);
+                 }
+             }
+             LiteGraph.registerNodeType("math/div", DivNode);
+
+             // Logic Nodes
+             class AndNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "AND";
+                     this.size = [80, 40]; // Reduced size
+                     this.addInput("A", "boolean");
+                     this.addInput("B", "boolean");
+                     this.addOutput("Result", "boolean");
+                 }
+                 onExecute() {
+                     const a = this.getInputData(0) || false;
+                     const b = this.getInputData(1) || false;
+                     this.setOutputData(0, a && b);
+                 }
+             }
+             LiteGraph.registerNodeType("logic/and", AndNode);
+
+             class OrNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "OR";
+                     this.size = [80, 40]; // Reduced size
+                     this.addInput("A", "boolean");
+                     this.addInput("B", "boolean");
+                     this.addOutput("Result", "boolean");
+                 }
+                 onExecute() {
+                     const a = this.getInputData(0) || false;
+                     const b = this.getInputData(1) || false;
+                     this.setOutputData(0, a || b);
+                 }
+             }
+             LiteGraph.registerNodeType("logic/or", OrNode);
+
+             class NotNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "NOT";
+                     this.size = [80, 40]; // Reduced size
+                     this.addInput("Input", "boolean");
+                     this.addOutput("Result", "boolean");
+                 }
+                 onExecute() {
+                     const input = this.getInputData(0) || false;
+                     this.setOutputData(0, !input);
+                 }
+             }
+             LiteGraph.registerNodeType("logic/not", NotNode);
+
+             class IfNode extends LGraphNode {
+                 constructor() {
+                     super();
+                     this.title = "If";
+                     this.size = [100, 60]; // Reduced size
+                     this.addInput("Condition", "boolean");
+                     this.addInput("True", "*");
+                     this.addInput("False", "*");
+                     this.addOutput("Result", "*");
+                 }
+                 onExecute() {
+                     const condition = this.getInputData(0) || false;
+                     const trueValue = this.getInputData(1);
+                     const falseValue = this.getInputData(2);
+                     this.setOutputData(0, condition ? trueValue : falseValue);
+                 }
+             }
+             LiteGraph.registerNodeType("logic/if", IfNode);
+
+             // Initialize the main graph with some default nodes
+             function setupInitialGraph() {
+                 
+                 // Create two constant nodes
+                 const constNode1 = LiteGraph.createNode("basic/const");
+                 constNode1.pos = [100, 200];
+                 constNode1.properties.value = 5;
+                 mainGraph.add(constNode1);
+                 
+                 const constNode2 = LiteGraph.createNode("basic/const");
+                 constNode2.pos = [100, 350];
+                 constNode2.properties.value = 3;
+                 mainGraph.add(constNode2);
+                 
+                 // Create our custom Sum node
+                 const sumNode = LiteGraph.createNode("math/sum");
+                 sumNode.pos = [300, 275];
+                 mainGraph.add(sumNode);
+                 
+                 // Create a watch node to display the result
+                 const watchNode = LiteGraph.createNode("basic/watch");
+                 watchNode.pos = [500, 275];
+                 mainGraph.add(watchNode);
+                 
+                 // Connect the nodes
+                 // Connect const1 to Sum input A
+                 constNode1.connect(0, sumNode, 0);
+                 
+                 // Connect const2 to Sum input B
+                 constNode2.connect(0, sumNode, 1);
+                 
+                 // Connect Sum output to Watch input
+                 sumNode.connect(0, watchNode, 0);
+                 
+                 // Start the graph execution
+                 mainGraph.start();
+                 
+                 addConsoleMessage(">>> Initial graph setup completed", "text");
+                 addConsoleMessage("Result: 8", "success");
+             }
+             
+             // Setup the initial graph when everything is ready
+             // setTimeout(setupInitialGraph, 100);
+
+             // Start the graph execution
+             mainGraph.start();
+             
+             // Tab switching functionality
+             function switchTab(tabName) {
+                 // Hide all tab contents
+                 const tabContents = document.querySelectorAll('.tab-content');
+                 tabContents.forEach(content => {
+                     content.classList.remove('active');
+                 });
+                 
+                 // Remove active class from all tabs
+                 const tabs = document.querySelectorAll('.tab');
+                 tabs.forEach(tab => {
+                     tab.classList.remove('active');
+                 });
+                 
+                 // Show selected tab content
+                 const selectedContent = document.getElementById(tabName + '-content');
+                 if (selectedContent) {
+                     selectedContent.classList.add('active');
+                 }
+                 
+                 // Add active class to clicked tab
+                 const selectedTab = document.querySelector(`[data-tab="${tabName}"]`);
+                 if (selectedTab) {
+                     selectedTab.classList.add('active');
+                 }
+                 
+                 // Log tab switch
+                 if (tabName === 'node-creator') {
+                     addConsoleMessage(">>> Switched to Node Creator", "info");
+                 } else if (tabName === 'main-editor') {
+                     addConsoleMessage(">>> Switched to Main Editor", "info");
+                 }
+             }
+             
+             // Add click event listeners to tabs
+             document.querySelectorAll('.tab').forEach(tab => {
+                 tab.addEventListener('click', function() {
+                     const tabName = this.getAttribute('data-tab');
+                     if (tabName) {
+                         switchTab(tabName);
+                     }
+                 });
+             });
+             
+             // Node Creator functionality
+             
+             // Centralized event listener for remove buttons
+             function setupRemoveButtonListeners() {
+                 document.querySelectorAll('.remove-io-btn').forEach(btn => {
+                     btn.addEventListener('click', function() {
+                         this.parentElement.remove();
+                     });
+                 });
+             }
+             
+             // Add Input functionality
+             document.getElementById('add-input-btn').addEventListener('click', function() {
+                 const container = document.getElementById('inputs-container');
+                 const ioItem = document.createElement('div');
+                 ioItem.className = 'io-item';
+                 ioItem.innerHTML = `
+                     <input type="text" class="form-input" placeholder="Input name" />
+                     <select class="form-select">
+                         <option value="number">Number</option>
+                         <option value="string">String</option>
+                         <option value="boolean">Boolean</option>
+                         <option value="array">Array</option>
+                         <option value="object">Object</option>
+                     </select>
+                     <button class="remove-io-btn">×</button>
+                 `;
+                 container.appendChild(ioItem);
+                 setupRemoveButtonListeners();
+                 addConsoleMessage(">>> Added input field", "info");
+             });
+             
+             // Add Output functionality
+             document.getElementById('add-output-btn').addEventListener('click', function() {
+                 const container = document.getElementById('outputs-container');
+                 const ioItem = document.createElement('div');
+                 ioItem.className = 'io-item';
+                 ioItem.innerHTML = `
+                     <input type="text" class="form-input" placeholder="Output name" />
+                     <select class="form-select">
+                         <option value="number">Number</option>
+                         <option value="string">String</option>
+                         <option value="boolean">Boolean</option>
+                         <option value="array">Array</option>
+                         <option value="object">Object</option>
+                     </select>
+                     <button class="remove-io-btn">×</button>
+                 `;
+                 container.appendChild(ioItem);
+                 setupRemoveButtonListeners();
+                 addConsoleMessage(">>> Added output field", "info");
+             });
+             
+             // Add custom node to library
+             function addCustomNodeToLibrary(nodeDefinition) {
+                 const customNodesList = document.getElementById('custom-nodes-list');
+                 const nodeItem = document.createElement('li');
+                 nodeItem.className = 'node-item custom-node-item';
+                 nodeItem.setAttribute('data-node-type', `custom/${nodeDefinition.title.toLowerCase().replace(/\s+/g, '-')}`);
+                 nodeItem.textContent = nodeDefinition.title;
+                 
+                 // Add click handler to create the node
+                 nodeItem.addEventListener('click', function() {
+                     const nodeType = this.getAttribute('data-node-type');
+                     const newNode = LiteGraph.createNode(nodeType);
+                     if (newNode) {
+                         newNode.pos = [Math.random() * 400 + 100, Math.random() * 300 + 100];
+                         mainGraph.add(newNode);
+                         addConsoleMessage(`>>> Created custom node: ${nodeDefinition.title}`, "success");
+                     }
+                 });
+                 
+                 customNodesList.appendChild(nodeItem);
+                 customNodes.push(nodeDefinition);
+             }
+             
+             // Generate Node functionality
+             document.getElementById('generate-node-btn').addEventListener('click', function() {
+                 // Get the node title
+                 const nodeTitle = document.getElementById('new-node-title').value;
+                 
+                 if (!nodeTitle.trim()) {
+                     showMessage('Error', 'Please enter a node title', 'error');
+                     return;
+                 }
+                 
+                 // Collect inputs
+                 const inputs = [];
+                 document.querySelectorAll('#inputs-container .io-item').forEach(item => {
+                     const nameInput = item.querySelector('input');
+                     const typeSelect = item.querySelector('select');
+                     if (nameInput.value.trim()) {
+                         inputs.push({
+                             name: nameInput.value.trim(),
+                             type: typeSelect.value
+                         });
+                     }
+                 });
+                 
+                 // Collect outputs
+                 const outputs = [];
+                 document.querySelectorAll('#outputs-container .io-item').forEach(item => {
+                     const nameInput = item.querySelector('input');
+                     const typeSelect = item.querySelector('select');
+                     if (nameInput.value.trim()) {
+                         outputs.push({
+                             name: nameInput.value.trim(),
+                             type: typeSelect.value
+                         });
+                     }
+                 });
+                 
+                 // Serialize the sub-graph
+                 const subgraphData = subGraph.serialize();
+                 
+                 // Build the final JSON object
+                 const nodeDefinition = {
+                     id: `custom-node-${++nodeCounter}`,
+                     title: nodeTitle,
+                     inputs: inputs,
+                     outputs: outputs,
+                     subgraph: subgraphData,
+                     createdAt: new Date().toISOString()
+                 };
+                 
+                 // Log the result
+                 console.log('Generated Node Definition:', nodeDefinition);
+                 
+                 // Add to custom nodes library
+                 addCustomNodeToLibrary(nodeDefinition);
+                 
+                 // Show success message
+                 showMessage('Success', `Node "${nodeTitle}" generated successfully!`, 'success');
+                 
+                 // Update console
+                 addConsoleMessage(`>>> Generated custom node: ${nodeTitle}`, "success");
+                 addConsoleMessage(`>>> Inputs: ${inputs.length}, Outputs: ${outputs.length}`, "info");
+                 
+                 // Clear the form
+                 document.getElementById('new-node-title').value = '';
+                 document.getElementById('inputs-container').innerHTML = '';
+                 document.getElementById('outputs-container').innerHTML = '';
+                 
+                 // Switch back to main editor
+                 setTimeout(() => {
+                     switchTab('main-editor');
+                 }, 1000);
+             });
+             
+             // Initialize remove button listeners
+             setupRemoveButtonListeners();
+             
+                                                       // Backend communication functions
+               async function checkBackendStatus() {
+                   try {
+                       const response = await fetch(`${backendUrl}/api/status`);
+                       const data = await response.json();
+                       
+                       if (data.status === 'online') {
+                           // Check if this is a reconnection
+                           const wasConnected = backendConnected;
+                           backendConnected = true;
+                           
+                           if (!wasConnected) {
+                               // First connection
+                               showMessage('Backend Connected', 'Successfully connected to backend server!', 'success');
+                           } else {
+                               // Reconnection - Suppress pop-up, but keep console message
+                               // showMessage('Backend Reconnected', 'Connection to backend server restored!', 'success');
+                           }
+                           
+                           addConsoleMessage(">>> Backend server connected successfully", "success");
+                           addConsoleMessage(`>>> Node library: ${Object.keys(data.node_library).length} nodes available`, "info");
+                           
+                           if (data.first_run) {
+                               addConsoleMessage(">>> First run detected - backend ready for workflow data", "info");
+                           }
+                       }
+                   } catch (error) {
+                       // Check if this is a disconnection
+                       const wasConnected = backendConnected;
+                       backendConnected = false;
+                       
+                       if (wasConnected) {
+                           // Disconnection
+                           showMessage('Backend Disconnected', 'Connection to backend server lost. Please check if the server is running.', 'error');
+                       }
+                       
+                       addConsoleMessage(">>> Backend server not available", "error");
+                       addConsoleMessage(">>> Run 'python server.py' to start the backend", "info");
+                   }
+               }
+              
+              async function sendWorkflowToBackend(graphData) {
+                  if (!backendConnected) {
+                      addConsoleMessage(">>> Cannot send workflow - backend not connected", "error");
+                      return false;
+                  }
+                  
+                  try {
+                      addConsoleMessage(">>> Sending workflow to backend...", "info");
+                      
+                      const response = await fetch(`${backendUrl}/run_workflow`, {
+                          method: 'POST',
+                          headers: {
+                              'Content-Type': 'application/json',
+                          },
+                          body: JSON.stringify(graphData)
+                      });
+                      
+                      const result = await response.json();
+                      
+                      if (result.status === 'success') {
+                          addConsoleMessage(">>> Workflow sent successfully", "success");
+                          addConsoleMessage(`>>> ${result.message}`, "text");
+                          return true;
+                      } else {
+                          addConsoleMessage(">>> Workflow processing failed", "error");
+                          addConsoleMessage(`>>> ${result.message}`, "error");
+                          return false;
+                      }
+                  } catch (error) {
+                      addConsoleMessage(">>> Error sending workflow to backend", "error");
+                      addConsoleMessage(`>>> ${error.message}`, "error");
+                      return false;
+                  }
+              }
+              
+              // Add workflow execution button functionality
+              function addWorkflowExecutionButton() {
+                  const canvasArea = document.querySelector('.canvas-area');
+                  
+                  // Create execution button
+                  const executeBtn = document.createElement('button');
+                  executeBtn.id = 'execute-workflow-btn';
+                  executeBtn.className = 'execute-workflow-btn';
+                  executeBtn.textContent = 'Execute Workflow';
+                  executeBtn.style.cssText = `
+                      position: absolute;
+                      top: 10px;
+                      right: 10px;
+                      background-color: #27ae60;
+                      color: white;
+                      border: none;
+                      padding: 8px 16px;
+                      border-radius: 4px;
+                      cursor: pointer;
+                      font-size: 12px;
+                      z-index: 100;
+                  `;
+                  
+                  executeBtn.addEventListener('click', async function() {
+                      // Serialize the main graph
+                      const graphData = mainGraph.serialize();
+                      
+                      // Add metadata
+                      const workflowData = {
+                          timestamp: new Date().toISOString(),
+                          graph: graphData,
+                          customNodes: customNodes,
+                          metadata: {
+                              nodeCount: graphData.nodes ? graphData.nodes.length : 0,
+                              connectionCount: graphData.connections ? graphData.connections.length : 0,
+                              customNodeCount: customNodes.length
+                          }
+                      };
+                      
+                      addConsoleMessage(">>> Preparing workflow data...", "info");
+                      addConsoleMessage(`>>> Nodes: ${workflowData.metadata.nodeCount}`, "text");
+                      addConsoleMessage(`>>> Connections: ${workflowData.metadata.connectionCount}`, "text");
+                      addConsoleMessage(`>>> Custom nodes: ${workflowData.metadata.customNodeCount}`, "text");
+                      
+                      const success = await sendWorkflowToBackend(workflowData);
+                      
+                      if (success) {
+                          showMessage('Success', 'Workflow executed successfully!', 'success');
+                      } else {
+                          showMessage('Error', 'Failed to execute workflow. Check console for details.', 'error');
+                      }
+                  });
+                  
+                  canvasArea.appendChild(executeBtn);
+              }
+              
+                             // Initialize backend connection
+               checkBackendStatus();
+               
+               // Set up periodic backend status checking
+               setInterval(checkBackendStatus, 10000); // Check every 10 seconds
+               
+               // Add workflow execution button
+               addWorkflowExecutionButton();
+              
+              // Add some helpful instructions to the console
+              addConsoleMessage(">>> Node Graph Editor initialized!", "success");
+              addConsoleMessage(">>> Features available:", "info");
+              addConsoleMessage(">>> - Drag nodes to move them", "text");
+              addConsoleMessage(">>> - Click and drag from output to input to create connections", "text");
+              addConsoleMessage(">>> - Right-click to access context menu", "text");
+              addConsoleMessage(">>> - Use the Node Creator tab to create custom nodes", "text");
+              addConsoleMessage(">>> - Click 'Execute Workflow' to send data to backend", "text");
+
+             // TPS Slider Logic
+             const tpsSlider = document.getElementById('tps-slider');
+             const tpsValueSpan = document.getElementById('tps-value');
+
+             // Set initial value
+             tpsValueSpan.textContent = tpsSlider.value;
+
+             // Update value on slider change
+             tpsSlider.addEventListener('input', function() {
+                 tpsValueSpan.textContent = this.value;
+                 // You can add logic here to use the TPS value, e.g., update LiteGraph's tick rate
+                 // mainGraph.set_mode(LGraph.LITEGRAPH_MODE_REALTIME, parseFloat(this.value));
+             });
+
+         });
+         </script>
+
+    <!-- Global Console Panel -->
+    <div class="global-console-output">
+        <div class="console-header">Global Console</div>
+        <div id="global-console-content" class="console-content-area">
+            <!-- Console messages will be appended here -->
+        </div>
+    </div>
+</body>
+</html>

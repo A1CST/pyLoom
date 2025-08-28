@@ -1,0 +1,62 @@
+/* Message Box and Overlay Styles */
+
+/* Custom Message Box */
+.message-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #2a2a2a;
+    border: 2px solid #4a90e2;
+    border-radius: 8px;
+    padding: 20px;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    min-width: 300px;
+    text-align: center;
+}
+
+.message-box.success {
+    border-color: #27ae60;
+}
+
+.message-box.error {
+    border-color: #e74c3c;
+}
+
+.message-box h3 {
+    margin: 0 0 10px 0;
+    color: #fff;
+    font-size: 16px;
+}
+
+.message-box p {
+    margin: 0 0 15px 0;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.message-box button {
+    background-color: #4a90e2;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.message-box button:hover {
+    background-color: #357abd;
+}
+
+.message-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+

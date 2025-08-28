@@ -1,0 +1,208 @@
+pyLoom
+pyLoom is a visual programming environment for Python, designed to help both humans and AI build, visualize, and execute complex scripts. Inspired by node-based interfaces like ComfyUI, pyLoom transforms your code into an interactive, real-time graph, making it easy to see how different functions, classes, and processes connect and interact.
+
+The Problem
+As AI-driven development becomes more common, the complexity of managing and understanding interconnected scripts, functions, and command-line interfaces (CLIs) grows exponentially. It's difficult to get a holistic view of a project, and the flow of data between different scripts is often lost in a sea of code.
+
+The Solution
+pyLoom tackles this problem by providing a visual "loom" for your code. Each node represents a Python function, method, or even a system-level CLI command. Connections between nodes represent the flow of data and execution. Its core purpose is the real-time crafting and training of Dynamic Learning models. This allows you to:
+
+Construct and Deconstruct Scripts: Build new programs from scratch by dragging and dropping nodes, or import existing scripts to visualize their structure and dependencies.
+
+Visualize in Real-Time: Watch your application build itself. Planned integrations with tools like the Gemini and Claude CLI will allow you to see an AI's code generation process in real-time as new nodes and connections are created on the canvas.
+
+Debug and Test Visually: Interactively modify and test different parts of your program directly from the interface, with real-time feedback on node outputs.
+
+Understand Inter-Script Relationships: See how a function in one script provides data to a function in another, creating a seamless, interconnected view of your entire project.
+
+Getting Started
+To set up and run pyLoom, follow these steps.
+
+Prerequisites:
+
+Python 3.8 or higher
+
+Node.js and npm
+
+1. Clone the repository:
+
+git clone https://github.com/your-username/pyLoom.git
+cd pyLoom
+
+2. Set up the backend (Flask):
+
+# Create a virtual environment
+python -m venv venv
+# Activate the virtual environment
+# On macOS/Linux:
+source venv/bin/activate
+# On Windows:
+venv\Scripts\activate
+
+# Install the required Python packages
+pip install Flask Flask-CORS
+
+3. Set up the frontend (React):
+
+# Navigate to the frontend directory
+cd frontend
+# Install the Node.js dependencies
+npm install
+
+4. Run the application:
+You will need to run the backend and frontend simultaneously.
+
+# In the first terminal, start the Flask backend:
+# Make sure your virtual environment is activated
+python server.py
+
+# In a second terminal, start the React frontend:
+cd frontend
+npm start
+
+The frontend will automatically open in your browser, and the backend server will be running in your terminal, ready to receive workflow data.
+
+Technical Overview
+The project is built on a robust, modern stack:
+
+Front End: A powerful React application handles the dynamic, responsive, node-based UI.
+
+Back End: A lightweight Flask server provides the API for processing the graph data and executing the Python scripts.
+
+Communication: A combination of RESTful API calls (for graph data) and WebSockets (for real-time logging and execution feedback) ensures a seamless, responsive experience.
+
+pyLoom is an ongoing effort to make AI and human-driven programming more transparent, intuitive, and collaborative.
+
+## Current Implementation Status
+
+### Completed Features (Alpha Release)
+- ✅ **React-based Frontend**: Fully functional React 18.x application with modern hooks
+- ✅ **LiteGraph Integration**: Working node-based canvas with pan, zoom, selection, and context menus
+- ✅ **Node Library System**: Comprehensive node categories (Basic, Math, Logic, Custom)
+- ✅ **Control Panel**: Environment management, API settings, and tool access
+- ✅ **Python Node Extensions (PNE)**: Package management system with enable/disable functionality
+- ✅ **Global Console**: Real-time logging with categorized output (success, error, info, warning)
+- ✅ **Workflow Validation**: Rules engine with comprehensive error checking and warnings
+- ✅ **Multi-tab Interface**: Support for multiple workflows with tab management
+- ✅ **Dark Theme UI**: Professional styling with responsive design
+
+### Core Architecture
+The application uses a dual-architecture approach:
+- **Frontend**: React with Context API for state management
+- **Backend**: Flask API server for workflow processing and execution
+- **Communication**: RESTful APIs + WebSockets for real-time feedback
+
+### Node System Design
+pyLoom implements a sophisticated node system built on LiteGraph.js:
+- **Basic Nodes**: Constant values, watchers, strings, booleans, main entry/exit points
+- **Mathematical Nodes**: Sum, subtract, multiply, divide operations
+- **Logic Nodes**: AND, OR, NOT gates, conditional if statements
+- **Custom Nodes**: User-defined Python functions wrapped as visual components
+
+### Real-time Execution Engine
+The execution system provides:
+- Visual workflow validation before execution
+- Topological sorting for proper node execution order
+- Real-time console feedback during processing
+- Error handling and recovery mechanisms
+
+## Planned Integrations and Future Development
+
+### Phase 1: AI Integration (Priority: High)
+**Claude CLI Integration**
+- Real-time visualization of Claude's code generation process
+- Live node creation as Claude writes Python functions
+- Interactive debugging with AI assistance
+
+**Gemini API Integration** 
+- Direct integration with Google's Gemini models
+- Natural language to node conversion
+- AI-powered workflow optimization suggestions
+
+**AI-Assisted Development**
+- Automatic node generation from plain English descriptions
+- Intelligent workflow completion suggestions
+- Context-aware debugging and error resolution
+
+### Phase 2: Enhanced Development Tools
+**Python AST Parser**
+- Import existing Python scripts as visual node graphs
+- Automatic dependency detection and visualization
+- Legacy code modernization through visual refactoring
+
+**Advanced Debugging**
+- Step-through execution with visual flow highlighting
+- Variable inspection at each node
+- Breakpoint system with conditional triggers
+
+**Version Control Integration**
+- Git integration for workflow versioning
+- Branch-based workflow development
+- Collaborative merge conflict resolution
+
+### Phase 3: Distributed and Cloud Computing
+**Distributed Execution**
+- Multi-machine workflow processing
+- Load balancing and resource optimization
+- Remote node execution with local visualization
+
+**Cloud Platform Integration**
+- One-click deployment to AWS, Azure, Google Cloud
+- Serverless function generation from workflows
+- Container-based execution environments
+
+**Performance Optimization**
+- Visual performance profiling and bottleneck identification
+- Automatic optimization recommendations
+- Resource usage monitoring and scaling
+
+### Phase 4: Ecosystem and Enterprise
+**Plugin Marketplace**
+- Community-driven node extension library
+- Package management and dependency resolution
+- Quality assurance and security scanning
+
+**Enterprise Features**
+- User authentication and role-based access control
+- Audit logging and compliance reporting
+- Advanced security policies and sandboxing
+
+**Mobile and Accessibility**
+- iOS/Android companion apps for monitoring
+- Voice-controlled node creation and execution
+- Accessibility features for diverse users
+
+## Technical Roadmap
+
+### Near-term (Next 3 months)
+1. Complete Flask backend with full workflow execution
+2. Implement WebSocket communication for real-time updates
+3. Add comprehensive error handling and recovery
+4. Create automated testing suite
+
+### Medium-term (3-6 months)  
+1. Integrate Claude CLI for AI-assisted development
+2. Implement Python AST parser for code import
+3. Add advanced debugging and profiling tools
+4. Create plugin system architecture
+
+### Long-term (6-12 months)
+1. Launch community marketplace and plugin ecosystem
+2. Implement distributed computing capabilities
+3. Add cloud deployment and scaling features
+4. Release enterprise-grade security and compliance tools
+
+## Vision Statement
+pyLoom represents the future of programming - where code visualization, AI assistance, and human creativity combine to create more intuitive, transparent, and collaborative software development. By making the abstract concrete through visual programming, we enable both novice and expert developers to build complex systems with unprecedented clarity and understanding.
+
+The ultimate goal is to create a programming environment where the barrier between human intent and machine execution is minimized, where AI assistants can collaborate visually with human developers, and where the complexity of modern software systems becomes manageable through intuitive visual representations.
+
+## Community and Contribution
+As an open-source project, pyLoom thrives on community contributions. We welcome:
+- Node library extensions and custom node types
+- UI/UX improvements and accessibility enhancements  
+- Backend optimizations and new API features
+- Documentation improvements and tutorial content
+- Testing, bug reports, and feature requests
+
+Together, we're building the next generation of programming tools - transparent, intuitive, and designed for both human and AI collaboration.

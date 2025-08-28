@@ -1,0 +1,83 @@
+/* Console Output Styles */
+
+/* Console output area */
+.console-output {
+    height: 80px;
+    background-color: #1e1e1e;
+    border-top: 1px solid #444;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 10px;
+    color: #d4d4d4;
+    padding: 8px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Console header */
+.console-header {
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #555;
+}
+
+/* Console text styling */
+.console-text {
+    color: #d4d4d4;
+}
+
+.console-error {
+    color: #f48771;
+}
+
+.console-success {
+    color: #89d185;
+}
+
+.console-info {
+    color: #75beff;
+}
+
+/* Code Editor Styles */
+
+/* Code editor area */
+.code-editor {
+    flex: 1;
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 4px;
+    margin: 10px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #d4d4d4;
+    padding: 15px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Code syntax highlighting */
+.code-keyword {
+    color: #569cd6;
+}
+
+.code-string {
+    color: #ce9178;
+}
+
+.code-comment {
+    color: #6a9955;
+}
+
+.code-function {
+    color: #dcdcaa;
+}
+
+.code-number {
+    color: #b5cea8;
+}
+
